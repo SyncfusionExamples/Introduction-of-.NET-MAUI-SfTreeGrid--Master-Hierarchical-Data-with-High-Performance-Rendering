@@ -21,12 +21,16 @@
 
                 <!-- Text Column showing tree hierarchy -->
                 <syncfusion:TreeGridTextColumn MappingName="TaskID"
-                           HeaderText="TaskID"
+                           HeaderText="Task ID"
                            Width="140" />
 
                 <syncfusion:TreeGridTextColumn MappingName="Title"
                                            HeaderText="Task Description"
-                                           Width="260" />
+                                           Width="200" />
+
+                <syncfusion:TreeGridTextColumn MappingName="Priority"
+                                           HeaderText="Priority"
+                                               Width="140"/>
 
                 <!-- Date Columns -->
                 <syncfusion:TreeGridDateColumn MappingName="StartDate"
