@@ -1,0 +1,57 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:syncfusion="clr-namespace:Syncfusion.Maui.TreeGrid;assembly=Syncfusion.Maui.TreeGrid"
+             xmlns:local="clr-namespace:TreeGridSample"
+             x:Class="TreeGridSample.MainPage">
+
+    <ContentPage.BindingContext>
+        <local:TaskViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid Padding="12">
+        <syncfusion:SfTreeGrid ItemsSource="{Binding Tasks}"
+                           AutoGenerateColumnsMode="None"
+                           ParentPropertyName="TaskID"
+                           ChildPropertyName="ParentID"
+                           SelfRelationRootValue="-1"
+                           ColumnWidthMode="Auto"
+                           SortingMode="Multiple">
+
+            <syncfusion:SfTreeGrid.Columns>
+
+                <!-- Text Column showing tree hierarchy -->
+                <syncfusion:TreeGridTextColumn MappingName="TaskID"
+                           HeaderText="TaskID"
+                           Width="140" />
+
+                <syncfusion:TreeGridTextColumn MappingName="Title"
+                                           HeaderText="Task Description"
+                                           Width="260" />
+
+                <!-- Date Columns -->
+                <syncfusion:TreeGridDateColumn MappingName="StartDate"
+                                           HeaderText="Start Date"
+                                           Format="MMM dd, yyyy"
+                                           Width="140" />
+
+                <syncfusion:TreeGridDateColumn MappingName="EndDate"
+                                           HeaderText="Target Date"
+                                           Format="MMM dd, yyyy"
+                                           Width="140" />
+
+                <!-- Numeric Column -->
+                <syncfusion:TreeGridNumericColumn MappingName="Progress"
+                                              HeaderText="Progress (%)"
+                                              Format="N0"
+                                              Width="120" />
+
+                <!-- CheckBox Column -->
+                <syncfusion:TreeGridCheckBoxColumn MappingName="IsCompleted"
+                                               HeaderText="Completed"
+                                               Width="110" />
+            </syncfusion:SfTreeGrid.Columns>
+
+        </syncfusion:SfTreeGrid>
+    </Grid>
+
+</ContentPage>
