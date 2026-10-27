@@ -7,30 +7,37 @@
     <ContentPage.BindingContext>
         <local:TaskViewModel />
     </ContentPage.BindingContext>
+    <ContentPage.Resources>
+        <Style TargetType="syncfusion:TreeGridHeaderCell">
+            <Setter Property="FontAttributes" Value="Bold"/>
+        </Style>
+    </ContentPage.Resources>
 
     <Grid Padding="12">
+        <Border>
         <syncfusion:SfTreeGrid ItemsSource="{Binding Tasks}"
                            AutoGenerateColumnsMode="None"
                            ParentPropertyName="TaskID"
                            ChildPropertyName="ParentID"
+                               ColumnWidthMode="Fill"
                            SelfRelationRootValue="-1"
-                           ColumnWidthMode="Auto"
+                              
                            SortingMode="Multiple">
 
             <syncfusion:SfTreeGrid.Columns>
 
                 <!-- Text Column showing tree hierarchy -->
                 <syncfusion:TreeGridTextColumn MappingName="TaskID"
-                           HeaderText="Task ID"
+                           HeaderText="ID"
                            Width="140" />
 
                 <syncfusion:TreeGridTextColumn MappingName="Title"
-                                           HeaderText="Task Description"
+                                           HeaderText="Description"
                                            Width="200" />
 
                 <syncfusion:TreeGridTextColumn MappingName="Priority"
                                            HeaderText="Priority"
-                                               Width="140"/>
+                                               Width="100"/>
 
                 <!-- Date Columns -->
                 <syncfusion:TreeGridDateColumn MappingName="StartDate"
@@ -52,10 +59,11 @@
                 <!-- CheckBox Column -->
                 <syncfusion:TreeGridCheckBoxColumn MappingName="IsCompleted"
                                                HeaderText="Completed"
-                                               Width="110" />
+                                               Width="120" />
             </syncfusion:SfTreeGrid.Columns>
 
         </syncfusion:SfTreeGrid>
-    </Grid>
+        </Border>
 
+    </Grid>
 </ContentPage>
